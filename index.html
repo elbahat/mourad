@@ -125,3 +125,206 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--mute);text-al
         <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9cfcb"/><stop offset="1" stop-color="#f8efee"/></linearGradient>
         <g id="fl"><g fill="#c98a9b"><ellipse cy="-15" rx="7" ry="13"/><ellipse cy="-15" rx="7" ry="13" transform="rotate(60)"/><ellipse cy="-15" rx="7" ry="13" transform="rotate(120)"/><ellipse cy="-15" rx="7" ry="13" transform="rotate(180)"/><ellipse cy="-15" rx="7" ry="13" transform="rotate(240)"/><ellipse cy="-15" rx="7" ry="13" transform="rotate(300)"/></g><circle r="6" fill="#b98f63"/></g>
       </defs>
+      <rect width="400" height="500" fill="url(#g)"/>
+      <path d="M50 500V235C50 120 125 62 200 36C275 62 350 120 350 235V500Z" fill="#5b2a4e"/>
+      <path d="M82 500V240C82 142 142 92 200 72C258 92 318 142 318 240V500Z" fill="#7a3e69"/>
+      <path d="M114 500V246C114 166 156 124 200 108C244 124 286 166 286 246V500Z" fill="#f8efee"/>
+      <circle cx="200" cy="58" r="7" fill="#b98f63"/>
+      <circle cx="200" cy="300" r="56" fill="#fff" stroke="#b98f63" stroke-width="7"/>
+      <path d="M170 288c14-22 46-22 60 0" fill="none" stroke="#e9cfcb" stroke-width="5" stroke-linecap="round"/>
+      <rect x="195" y="356" width="10" height="86" rx="5" fill="#b98f63"/>
+      <path d="M140 500c-4-40 6-70 30-92M262 500c6-36-2-64-24-84" fill="none" stroke="#7a9a86" stroke-width="4" stroke-linecap="round"/>
+      <use href="#fl" transform="translate(150 190) scale(1.1)"/>
+      <use href="#fl" transform="translate(252 170)"/>
+      <use href="#fl" transform="translate(170 446) scale(.9)"/>
+      <use href="#fl" transform="translate(240 436) scale(.8)"/>
+    </svg>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2 data-i="t_services"></h2>
+  <p class="lead" data-i="l_services"></p>
+  <div class="services" id="svcList"></div>
+</div></section>
+
+<section id="baSec" hidden style="background:var(--soft)"><div class="wrap">
+  <h2 data-i="t_ba"></h2>
+  <p class="lead" data-i="l_ba"></p>
+  <div class="ba" id="ba"></div>
+</div></section>
+
+<section id="equipe"><div class="wrap">
+  <h2 data-i="t_team"></h2>
+  <p class="lead" data-i="l_team"></p>
+  <div class="team" id="team"></div>
+</div></section>
+
+<section class="reviews" id="avis"><div class="wrap">
+  <h2 data-i="t_rev"></h2>
+  <div class="rev" id="revList"></div>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2 data-i="t_book"></h2>
+  <p class="lead" data-i="l_book"></p>
+  <div class="book">
+    <div class="panel">
+      <label for="name" data-i="f_name"></label>
+      <input id="name" autocomplete="name">
+      <label for="svc" data-i="f_svc"></label>
+      <select id="svc"></select>
+      <label for="date" data-i="f_date"></label>
+      <input id="date" type="date">
+    </div>
+    <div class="panel">
+      <label data-i="f_time" style="margin-top:0"></label>
+      <div class="slots" id="slots"></div>
+      <p id="err" role="alert"></p>
+      <button class="btn" id="send" style="width:100%;margin-top:6px" data-i="send"></button>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+  <h2 data-i="t_contact"></h2>
+  <p class="lead">Rue Ibn Sina, Marrakech 40000<br><a href="tel:+212662628735" dir="ltr">0662 62 87 35</a></p>
+  <p style="margin-bottom:16px"><a class="btn ghost" data-i="route" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rue+Ibn+Sina+Marrakech+40000"></a></p>
+  <div class="map">
+    <iframe title="Carte" loading="lazy" src="https://www.google.com/maps?q=Rue+Ibn+Sina+Marrakech+40000&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer>© <span id="yr"></span> Inside Beauty Marrakech</footer>
+<a class="wa" data-wa href="#" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg></a>
+
+<script>
+// ====== À MODIFIER ======
+const PHONE = "212662628735";            // numéro WhatsApp (sans + ni 0)
+const HOURS = ["10:00","11:00","12:00","13:00","15:00","16:00","17:00","18:00","19:00"];
+const CLOSED_DAY = 0;                     // 0 = dimanche fermé (mettre -1 pour aucun jour)
+const SERVICES = [ // [fr, ar, en, prix (laisser "" tant que les prix ne sont pas confirmés)]
+  ["Coupe & brushing","قص وتصفيف","Cut & blow-dry",""],
+  ["Coloration","صباغة","Colour",""],
+  ["Soin du visage","عناية بالوجه","Facial",""],
+  ["Manucure","مانيكير","Manicure",""],
+  ["Maquillage","مكياج","Make-up",""],
+  ["Hammam & gommage","حمام وتقشير","Hammam & scrub",""]
+]; // exemple de prix : "150 MAD"
+// Équipe : la section apparaît seulement si la liste n'est pas vide. Exemple : [["Salma","Coiffure"]]
+const TEAM = [];
+// Avis : à remplir avec de vrais avis (avec accord des clientes). Exemple : [["Salma","Super accueil !"]]
+const REVIEWS = [];
+// Avant/après : la section apparaît seulement si les 2 photos existent dans /images
+const PAIRS = [["images/avant1.jpg","images/apres1.jpg"],["images/avant2.jpg","images/apres2.jpg"]];
+// ========================
+
+const T = {
+fr:{n_services:"Services",n_reviews:"Avis",n_book:"Réserver",n_contact:"Contact",
+ h1:"Votre beauté, en toute sérénité.",sub:"Salon de coiffure et de beauté pour femmes au cœur de Marrakech.",
+ cta1:"Réserver un rendez-vous",cta2:"Écrire sur WhatsApp",
+ t_services:"Nos services",l_services:"Prestations et tarifs indicatifs.",
+ t_ba:"Avant / après",l_ba:"Quelques transformations réalisées au salon.",before:"Avant",after:"Après",
+ t_team:"L'équipe",l_team:"Des professionnelles à votre écoute.",
+ t_rev:"Ce que disent nos clientes",
+ t_book:"Prendre rendez-vous",l_book:"Choisissez le jour et l'heure souhaités. Votre demande part sur WhatsApp et le salon vous confirme le rendez-vous.",
+ f_name:"Votre prénom",f_svc:"Service",f_date:"Date",f_time:"Heure",send:"Envoyer sur WhatsApp",
+ e_name:"Entrez votre prénom.",e_date:"Choisissez une date.",e_time:"Choisissez une heure.",e_closed:"Le salon est fermé ce jour-là.",
+ t_contact:"Adresse",route:"Itinéraire",msg:(n,s,d,h)=>`Bonjour, je suis ${n}. Je souhaite réserver : ${s}, le ${d} à ${h}.`,hello:"Bonjour, je voudrais des informations."},
+ar:{n_services:"الخدمات",n_reviews:"آراء",n_book:"احجزي",n_contact:"اتصال",
+ h1:"جمالك، براحة بال.",sub:"صالون حلاقة وتجميل نسائي في قلب مراكش.",
+ cta1:"احجزي موعدا",cta2:"تواصلي عبر واتساب",
+ t_services:"خدماتنا",l_services:"الخدمات والأثمنة التقريبية.",
+ t_ba:"قبل / بعد",l_ba:"بعض التغييرات التي أنجزناها في الصالون.",before:"قبل",after:"بعد",
+ t_team:"الفريق",l_team:"مختصات في خدمتك.",
+ t_rev:"آراء زبوناتنا",
+ t_book:"حجز موعد",l_book:"اختاري اليوم والساعة لي بغيتي. كيتصيفط الطلب ف واتساب والصالون كيأكد ليك الموعد.",
+ f_name:"الاسم",f_svc:"الخدمة",f_date:"التاريخ",f_time:"الساعة",send:"أرسلي عبر واتساب",
+ e_name:"أدخلي اسمك.",e_date:"اختاري تاريخا.",e_time:"اختاري ساعة.",e_closed:"الصالون مغلق في هذا اليوم.",
+ t_contact:"العنوان",route:"الاتجاهات",msg:(n,s,d,h)=>`السلام عليكم، أنا ${n}. بغيت نحجز: ${s}، نهار ${d} على ${h}.`,hello:"السلام عليكم، بغيت معلومات."},
+en:{n_services:"Services",n_reviews:"Reviews",n_book:"Book",n_contact:"Contact",
+ h1:"Your beauty, in peace.",sub:"A women's hair and beauty salon in the heart of Marrakech.",
+ cta1:"Book an appointment",cta2:"Message on WhatsApp",
+ t_services:"Our services",l_services:"Treatments and indicative prices.",
+ t_ba:"Before / after",l_ba:"A few transformations from the salon.",before:"Before",after:"After",
+ t_team:"The team",l_team:"Professionals who listen.",
+ t_rev:"What our clients say",
+ t_book:"Book an appointment",l_book:"Pick your preferred day and time. Your request goes to WhatsApp and the salon confirms the appointment.",
+ f_name:"Your first name",f_svc:"Service",f_date:"Date",f_time:"Time",send:"Send on WhatsApp",
+ e_name:"Enter your name.",e_date:"Pick a date.",e_time:"Pick a time.",e_closed:"The salon is closed that day.",
+ t_contact:"Address",route:"Directions",msg:(n,s,d,h)=>`Hello, I'm ${n}. I'd like to book: ${s}, on ${d} at ${h}.`,hello:"Hello, I'd like some information."}
+};
+const IDX={fr:0,ar:1,en:2};
+let lang="fr", slot=null;
+try{lang=localStorage.getItem("lang")||(/^ar/i.test(navigator.language)?"ar":/^en/i.test(navigator.language)?"en":"fr")}catch(e){}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,"0");
+const iso=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`;
+const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  $$("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);
+  $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+  $("#svcList").innerHTML=SERVICES.map(s=>`<div class="svc"><div><h3>${s[IDX[lang]]}</h3></div>${s[3]?`<b dir="ltr">${s[3]}</b>`:""}</div>`).join("");
+  const cur=$("#svc").selectedIndex;
+  $("#svc").innerHTML=SERVICES.map(s=>`<option>${s[IDX[lang]]}</option>`).join("");
+  $("#svc").selectedIndex=Math.max(cur,0);
+  $("#team").innerHTML=TEAM.map((m,i)=>`<div><div class="ph" data-img="images/equipe${i+1}.jpg">${m[0].charAt(0)}</div><h3 style="font-size:1.1rem">${m[0]}</h3><small>${m[1]}</small></div>`).join("");
+  $("#revList").innerHTML=REVIEWS.map(r=>`<blockquote><div class="stars" aria-label="5/5">★★★★★</div><p>${r[1]}</p><cite>${r[0]}</cite></blockquote>`).join("");
+  $$("[data-wa]").forEach(a=>a.href=wa(t.hello));
+  $("#avis").hidden=$("[href='#avis']").hidden=!REVIEWS.length;
+  $("#equipe").hidden=!TEAM.length;
+  drawSlots();
+  loadImgs();
+}
+// Affiche automatiquement les photos du dossier /images si elles existent
+function loadImgs(){
+  $$("[data-img]:not([data-done])").forEach(box=>{
+    const im=new Image(); im.alt=box.textContent.trim()||"Inside Beauty Marrakech"; im.loading="lazy";
+    im.onload=()=>{box.replaceChildren(im);box.dataset.done=1};
+    im.src=box.dataset.img;
+  });
+}
+function ok(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function loadPairs(){
+  const box=$("#ba");
+  for(const [a,b] of PAIRS){
+    const [ia,ib]=await Promise.all([ok(a),ok(b)]);
+    if(!ia||!ib) continue;
+    ia.alt=T[lang].before; ib.alt=T[lang].after;
+    const p=document.createElement("div"); p.className="pair";
+    p.innerHTML='<div class="ph"></div><div class="ph"></div><span data-i="before"></span><span data-i="after"></span>';
+    p.children[0].append(ia); p.children[1].append(ib); box.append(p);
+  }
+  $$("#ba [data-i]").forEach(e=>e.textContent=T[lang][e.dataset.i]);
+  $("#baSec").hidden=!box.children.length;
+}
+function drawSlots(){
+  const d=$("#date").value, now=new Date(), day=d?new Date(d+"T12:00").getDay():null;
+  const closed=day!==null&&day===CLOSED_DAY;
+  const past=h=>d===iso(now)&&h<=pad(now.getHours())+":"+pad(now.getMinutes());
+  $("#slots").innerHTML=HOURS.map(h=>`<button type="button" ${closed||past(h)?"disabled":""} aria-pressed="${h===slot}" data-h="${h}">${h}</button>`).join("");
+}
+$("#slots").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  slot=b.dataset.h; drawSlots();
+});
+$("#date").min=iso(new Date());
+$("#date").addEventListener("change",()=>{slot=null;$("#err").textContent="";drawSlots()});
+$(".lang").addEventListener("click",e=>{const b=e.target.closest("button"); if(b){lang=b.dataset.l;try{localStorage.setItem("lang",lang)}catch(e){}render()}});
+$("#send").addEventListener("click",()=>{
+  const t=T[lang],n=$("#name").value.trim(),d=$("#date").value;
+  const err=!n?t.e_name:!d?t.e_date:new Date(d+"T12:00").getDay()===CLOSED_DAY?t.e_closed:!slot?t.e_time:"";
+  $("#err").textContent=err; if(err) return;
+  window.open(wa(t.msg(n,$("#svc").value,d,slot)),"_blank");
+});
+$("#yr").textContent=new Date().getFullYear();
+render();
+loadPairs();
+</script>
+</body>
+</html>
