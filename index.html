@@ -24,7 +24,7 @@ h1,h2,h3{font-family:"Bodoni Moda",Tajawal,serif;font-weight:500;line-height:1.1
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-section{padding:64px 0}
+section{padding:64px 0;scroll-margin-top:90px}
 h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:12px}
 .lead{color:var(--mute);max-width:56ch;margin-bottom:28px}
 header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
@@ -35,4 +35,93 @@ nav a{text-decoration:none;color:var(--mute);font-size:.95rem}
 nav a:hover{color:var(--plum)}
 .lang{display:flex;gap:4px}
 .lang button{border:1px solid var(--line);background:#fff;padding:5px 10px;border-radius:99px;cursor:pointer;font:inherit;font-size:.85rem;color:var(--mute)}
-.lang button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:va
+.lang button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.btn{display:inline-block;background:var(--plum);color:#fff;padding:14px 26px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:500}
+.btn:hover{background:#431d3a}
+.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
+.hero{background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%235b2a4e' stroke-opacity='.09' stroke-width='1.2'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");padding:72px 0 80px}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);color:var(--plum);margin-bottom:16px}
+.hero p{color:var(--mute);max-width:46ch;margin-bottom:26px;font-size:1.08rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.ph{background:linear-gradient(135deg,#ecd9d6,#f8efee);border-radius:var(--r);display:grid;place-items:center;color:var(--mute);font-size:.85rem;text-align:center;padding:12px}
+.art{aspect-ratio:4/5;max-height:480px;padding:0;overflow:hidden;border-radius:999px 999px var(--r) var(--r);justify-self:center;width:100%;max-width:380px}
+.art svg{width:100%;height:100%;display:block}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{overflow:hidden}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .wrap>*{animation:rise .8s both}
+.hero .wrap>*:nth-child(2){animation-delay:.15s}
+@media(prefers-reduced-motion:reduce){.hero .wrap>*{animation:none}}
+@media(min-width:800px){.hero .wrap{grid-template-columns:1.2fr .8fr}}
+.services{display:grid;gap:0;border-top:1px solid var(--line)}
+.svc{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.svc h3{font-size:1.2rem;margin-bottom:2px}
+.svc p{color:var(--mute);font-size:.92rem}
+.svc b{color:var(--plum);white-space:nowrap;font-weight:500}
+@media(min-width:800px){.services{grid-template-columns:1fr 1fr;column-gap:48px}}
+.ba{display:grid;gap:16px}
+@media(min-width:700px){.ba{grid-template-columns:1fr 1fr}}
+.pair{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;display:grid;grid-template-columns:1fr 1fr}
+.pair .ph{border-radius:0}
+.pair span{position:absolute;bottom:10px;background:#fff;color:var(--plum);padding:2px 10px;border-radius:99px;font-size:.8rem}
+.pair span:first-of-type{inset-inline-start:10px}
+.pair span:last-of-type{inset-inline-end:10px}
+.team{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.team .ph{aspect-ratio:1;border-radius:50%;margin-bottom:10px}
+.team div{text-align:center}
+.team small{color:var(--mute)}
+.reviews{background:var(--soft)}
+.rev{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.rev blockquote{background:#fff;border-radius:var(--r);padding:22px;border:1px solid var(--line)}
+.rev cite{display:block;margin-top:10px;color:var(--plum);font-style:normal;font-weight:500}
+.stars{color:var(--gold);letter-spacing:2px}
+.book{display:grid;gap:28px}
+@media(min-width:800px){.book{grid-template-columns:1fr 1fr}}
+.panel{border:1px solid var(--line);border-radius:var(--r);padding:22px}
+label{display:block;font-size:.9rem;color:var(--mute);margin:14px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slots button{padding:10px 0;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font:inherit}
+.slots button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+#err{color:#b3261e;min-height:1.4em;margin-top:10px;font-size:.9rem}
+.map iframe{width:100%;height:320px;border:0;border-radius:var(--r)}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--mute);text-align:center;font-size:.9rem}
+.wa{position:fixed;bottom:18px;inset-inline-end:18px;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:1.6rem;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:640px){.bar{flex-wrap:wrap}nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#top">Inside Beauty</a>
+  <nav>
+    <a href="#services" data-i="n_services"></a>
+    <a href="#avis" data-i="n_reviews"></a>
+    <a href="#rdv" data-i="n_book"></a>
+    <a href="#contact" data-i="n_contact"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Langue">
+    <button data-l="fr" aria-pressed="true">FR</button>
+    <button data-l="ar" aria-pressed="false">عربي</button>
+    <button data-l="en" aria-pressed="false">EN</button>
+  </div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 data-i="h1"></h1>
+    <p data-i="sub"></p>
+    <div class="cta">
+      <a class="btn" href="#rdv" data-i="cta1"></a>
+      <a class="btn ghost" data-wa href="#" data-i="cta2"></a>
+    </div>
+  </div>
+  <div class="ph art" data-img="images/hero.jpg">
+    <svg viewBox="0 0 400 500" role="img" aria-label="Arche marocaine, miroir et fleurs">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9cfcb"/><stop offset="1" stop-color="#f8efee"/></linearGradient>
+        <g id="fl"><g fill="#c98a9b"><ellipse cy="-15" rx="7" ry="13"/><ellipse cy="-15" rx="7" ry="13" transform="rotate(60)"/><ellipse cy="-15" rx="7" ry="13" transform="rotate(120)"/><ellipse cy="-15" rx="7" ry="13" transform="rotate(180)"/><ellipse cy="-15" rx="7" ry="13" transform="rotate(240)"/><ellipse cy="-15" rx="7" ry="13" transform="rotate(300)"/></g><circle r="6" fill="#b98f63"/></g>
+      </defs>
